@@ -24,11 +24,8 @@ const CONFIG = {
   },
 
   /* ── About ────────────────────────────────────────────── */
-  about: `I'm an ML engineer and data scientist with a background in Atmospheric Science and Data Science. I specialize in building end-to-end ML systems — from real-time data pipelines and model training to RAG systems and cloud deployment.
-
-My work spans anomaly detection on drone telemetry, multimodal RAG with vector databases, cough classification with DNNs, and hybrid Fuzzy–Random Forest models for weather prediction. I enjoy working at the intersection of applied ML, backend systems, and MLOps.
-
-Previously interned at Spaceborn building computer vision and state-estimation pipelines for autonomous drones, and at Excelerate as a Project Lead for candidate hiring analytics.`,
+ /* ── About ────────────────────────────────────────────── */
+  about: `I'm an ML engineer and data scientist with a background in Atmospheric Science and Data Science. I specialize in building end-to-end ML systems — from real-time data pipelines and model training to autonomous multi-agent systems and cloud deployment. My work spans multi-agent NL-to-SQL & BI engines, anomaly detection on drone telemetry, multimodal RAG with vector databases, cough classification with DNNs, and hybrid Fuzzy–Random Forest models for weather prediction. I enjoy working at the intersection of applied ML, backend systems, and MLOps. Previously interned at Spaceborn building computer vision and state-estimation pipelines for autonomous drones, and at Excelerate as a Project Lead for candidate hiring analytics.`,
 
   /* ── Skills ───────────────────────────────────────────── */
   skills: [
@@ -38,7 +35,7 @@ Previously interned at Spaceborn building computer vision and state-estimation p
     },
     {
       category: "ML & AI",
-      items: ["PyTorch", "TensorFlow", "Scikit-learn", "OpenCLIP", "LangChain", "LangGraph", "RAG", "NLP", "spaCy", "MobileNetV2 ONNX", "TensorRT", "AWS Bedrock"],
+      items: ["PyTorch", "TensorFlow", "Scikit-learn", "OpenCLIP", "LangChain", "LangGraph", "RAG", "NLP", "spaCy", "MobileNetV2 ONNX", "TensorRT", "AWS Bedrock","Multi-Agent Systems", "NL-to-SQL", "AST Parsing (sqlglot)"],
     },
     {
       category: "LLM APIs",
@@ -54,7 +51,7 @@ Previously interned at Spaceborn building computer vision and state-estimation p
     },
     {
       category: "Frameworks & Tools",
-      items: ["FastAPI", "Flask", "Uvicorn", "pytest", "Grafana", "Prometheus", "PowerBI", "A/B Testing"],
+      items: ["FastAPI", "Flask", "Uvicorn", "pytest", "Grafana", "Prometheus", "PowerBI", "A/B Testing","Vue.js 3", "Streamlit" ],
     },
   ],
 
@@ -80,6 +77,13 @@ Previously interned at Spaceborn building computer vision and state-estimation p
 
   /* ── Projects ─────────────────────────────────────────── */
   projects: [
+    {
+      name: "Enterprise Multi-Agent SQL Analyst & BI Engine",
+      description: "Autonomous Natural-Language-to-SQL and BI engine featuring dynamic model routing (SLM Tier 1 vs. Frontier Tier 2), AST-verified sandboxed DuckDB execution, self-healing query correction via cyclic LangGraph workflows, and automated multi-modal reports.",
+      tech: ["LangGraph", "FastAPI", "DuckDB", "sqlglot", "Vue.js 3", "Streamlit", "Docker"],
+      github: "https://github.com/23f3004075/Multi-Agent-Analyst",
+      live: "https://multi-agent-analyst-vdmr.onrender.com/",
+    },
     {
       name:        "E-Commerce Multimodal RAG System",
       description: "Multimodal RAG system with semantic search using Qdrant VectorDB. Integrated text and image embeddings via OpenCLIP and Gemini 2.5 Flash API. Backend built with FastAPI and Pydantic, with SlowAPI rate-limiting.",
