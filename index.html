@@ -19,11 +19,24 @@
   <!-- ── Navigation ──────────────────────────────────────────── -->
   <nav>
     <span id="nav-logo"></span>
-    <ul class="nav-links">
+    <button
+      id="nav-toggle"
+      class="nav-toggle"
+      type="button"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="nav-links"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#builds">Builds</a></li>
       <li><a href="#contact" class="nav-cta">Contact</a></li>
     </ul>
   </nav>
@@ -34,43 +47,74 @@
     <!-- Hero -->
     <section id="hero" aria-label="Introduction"></section>
 
+    <!-- Impact Metrics Strip -->
+    <section id="highlights-section" aria-label="Key Metrics">
+      <div class="metrics-grid" id="highlights"></div>
+    </section>
+
     <!-- About -->
-    <section aria-label="About">
+    <section id="about" aria-label="About">
       <div class="section-label">About</div>
-      <div class="card" id="about"></div>
+      <div class="card" id="about-content"></div>
     </section>
 
     <!-- Skills -->
-    <section aria-label="Skills">
-      <div class="section-label">Skills</div>
-      <div class="skills-grid" id="skills"></div>
+    <section id="skills" aria-label="Skills">
+      <div class="section-label">Skills &amp; Stack</div>
+      <div class="skills-grid" id="skills-grid"></div>
     </section>
 
     <!-- Experience -->
-    <section aria-label="Experience">
+    <section id="experience" aria-label="Experience">
       <div class="section-label">Experience</div>
-      <div class="exp-list" id="experience"></div>
+      <div class="exp-list timeline" id="experience-list"></div>
     </section>
 
     <!-- Projects -->
-    <section aria-label="Projects">
+    <section id="projects" aria-label="Projects">
       <div class="section-label">Projects</div>
-      <div class="projects-grid" id="projects"></div>
+      <div class="filter-bar" id="project-filters" role="group" aria-label="Filter projects by category"></div>
+      <div class="projects-grid" id="projects-grid"></div>
+    </section>
+
+    <!-- Indie Builds & Writing -->
+    <section id="builds" aria-label="Indie Builds and Writing">
+      <div class="section-label">Indie Builds &amp; Writing</div>
+      <div class="builds-grid" id="builds-grid"></div>
+    </section>
+
+    <!-- Certifications & Memberships -->
+    <section id="certifications" aria-label="Certifications and Memberships">
+      <div class="section-label">Certifications &amp; Memberships</div>
+      <div class="cert-grid" id="cert-grid"></div>
     </section>
 
     <!-- Education -->
-    <section aria-label="Education">
+    <section id="education" aria-label="Education">
       <div class="section-label">Education</div>
-      <div class="exp-list" id="education"></div>
+      <div class="exp-list" id="education-list"></div>
     </section>
 
     <!-- Contact -->
-    <section aria-label="Contact" id="contact-section">
+    <section id="contact" aria-label="Contact">
       <div class="section-label">Contact</div>
-      <div class="card contact-card" id="contact"></div>
+      <div class="card contact-card" id="contact-content"></div>
     </section>
 
   </main>
+
+  <!-- ── Project Detail Modal / Drawer ───────────────────────── -->
+  <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div id="modal-backdrop" class="modal-backdrop"></div>
+    <div id="modal-panel" class="modal-panel">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close project details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
 
   <!-- ── Footer ──────────────────────────────────────────────── -->
   <footer>
