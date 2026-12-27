@@ -124,7 +124,7 @@ const CONFIG = {
         "Surfaced per-prediction SHAP attributions for analyst review and persisted scoring records in PostgreSQL.",
       ],
       tech:   ["FastAPI", "XGBoost", "Redis", "PostgreSQL", "SHAP", "Python"],
-      github: "",
+      github: "https://github.com/23f3004075/Real-time-Fraud-Detection-System",
       live:   "",
     },
     {
@@ -147,7 +147,7 @@ const CONFIG = {
         "Designed modular indexing and query routes for straightforward catalog updates and debugging.",
       ],
       tech:   ["OpenCLIP", "Qdrant", "FastAPI", "SlowAPI", "Gemini API", "Python"],
-      github: "",
+      github: "https://github.com/23f3004075/E-Commerce-Multimodal-RAG-System",
       live:   "",
     },
     {
@@ -170,7 +170,7 @@ const CONFIG = {
         "Incorporated semantic feedback retrieval to refine analytical query accuracy and deployed on Render.",
       ],
       tech:   ["LangGraph", "DuckDB", "SQLGlot", "Pandas", "Pydantic v2", "Render"],
-      github: "",
+      github: "https://github.com/23f3004075/Multi-Agent-Analyst",
       live:   "",
     },
     {
@@ -192,11 +192,11 @@ const CONFIG = {
         "Applied rank-16 rsLoRA scaling (4x gradient update scaling vs standard LoRA factor) and tracked training trade-offs in TensorBoard.",
       ],
       tech:   ["Unsloth", "PyTorch", "QLoRA", "rsLoRA", "TensorBoard", "GGUF"],
-      github: "",
+      github: "https://github.com/23f3004075/End-to-End-QLoRA-and-RSLoRA-LLM-Fine-Tuning-Pipeline-on-Unsloth",
       live:   "",
     },
     {
-      name:     "Hybrid Fuzzy–Random Forest: Severe Weather Prediction",
+      name:     "Thesis : Fuzzy–Random Forest: Severe Weather Prediction",
       category: "ML & Data",
       metric:   "93.22% Accuracy",
       featured: false,
@@ -213,7 +213,7 @@ const CONFIG = {
         "Reached 100% precision and recall on Heat Wave and Cold Wave regimes in test evaluation.",
       ],
       tech:   ["Python", "Scikit-learn", "Random Forest", "Fuzzy Logic", "Time Series"],
-      github: "",
+      github: "https://github.com/23f3004075/M.Sc-Dissertation-",
       live:   "",
     },
     {
@@ -235,7 +235,7 @@ const CONFIG = {
         "Implemented Role-Based Access Control supporting Admin, Analyst, and Viewer permission tiers.",
       ],
       tech:   ["FastAPI", "SQLAlchemy", "PostgreSQL", "Pydantic", "RBAC"],
-      github: "",
+      github: "https://github.com/23f3004075/Python-based_Finance_Backend_System",
       live:   "",
     },
     {
@@ -256,11 +256,11 @@ const CONFIG = {
         "Containerized the full inference stack with Docker and deployed on Render for browser testing.",
       ],
       tech:   ["TensorFlow / DNN", "Librosa", "FastAPI", "Docker", "Render"],
-      github: "",
+      github: "https://github.com/23f3004075/Cough-Monitor-using-D-NN",
       live:   "",
     },
     {
-      name:     "Course & Examination Management System (MAD-2)",
+      name:     "Examination Management Portal (MAD-2)",
       category: "Backend & Full-Stack",
       metric:   "Flask + Vue.js SPA",
       featured: false,
