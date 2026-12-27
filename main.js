@@ -1,8 +1,8 @@
 /* ================================================================
- * main.js — Reads CONFIG and renders the entire portfolio.
- * You should NOT need to edit this file.
- * Edit config.js instead.
- * ================================================================ */
+   main.js — Reads CONFIG and renders the entire portfolio.
+   You should NOT need to edit this file.
+   Edit config.js instead.
+   ================================================================ */
 
 // ── SVG Icons ────────────────────────────────────────────────────
 const ICONS = {
@@ -29,23 +29,31 @@ const $ = (id) => document.getElementById(id);
 function esc(value) {
   if (value === null || value === undefined) return '';
   return String(value)
-  .replace(/&/g, '&amp;')
-  .replace(/</g, '&lt;')
-  .replace(/>/g, '&gt;')
-  .replace(/"/g, '&quot;')
-  .replace(/'/g, '&#39;');
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 function tag(items = [], limit = 0) {
   const shown = limit > 0 ? items.slice(0, limit) : items;
   const extra = limit > 0 && items.length > limit
-  ? `<span class="tag tag-more">+${items.length - limit}</span>`
-  : '';
+    ? `<span class="tag tag-more">+${items.length - limit}</span>`
+    : '';
   return shown.map(t => `<span class="tag">${esc(t)}</span>`).join('') + extra;
 }
 
 function initials(name) {
   return name.split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+}
+
+function catKey(category = '') {
+  const c = category.toLowerCase();
+  if (c.includes('ai') || c.includes('llm') || c.includes('rag')) return 'ai';
+  if (c.includes('ml') || c.includes('data')) return 'ml';
+  if (c.includes('backend') || c.includes('full')) return 'be';
+  return 'default';
 }
 
 // ── Theme Switcher ───────────────────────────────────────────────
@@ -59,10 +67,10 @@ function initTheme() {
     if (select) select.value = theme;
   };
 
-    applyTheme(saved);
-    if (select) {
-      select.addEventListener('change', (e) => applyTheme(e.target.value));
-    }
+  applyTheme(saved);
+  if (select) {
+    select.addEventListener('change', (e) => applyTheme(e.target.value));
+  }
 }
 
 // ── Scroll Reveal Animations ─────────────────────────────────────
@@ -112,12 +120,12 @@ function renderNav() {
 // ── Hero & Highlights ────────────────────────────────────────────
 function renderHero() {
   const avatarInner = CONFIG.avatar
-  ? `<img src="${esc(CONFIG.avatar)}" alt="${esc(CONFIG.name)}">`
-  : esc(initials(CONFIG.name));
+    ? `<img src="${esc(CONFIG.avatar)}" alt="${esc(CONFIG.name)}">`
+    : esc(initials(CONFIG.name));
 
   const statusPill = CONFIG.availability && CONFIG.availability.show
-  ? `<div class="status-pill"><span class="status-dot"></span>${esc(CONFIG.availability.text)}</div>`
-  : '';
+    ? `<div class="status-pill"><span class="status-dot"></span>${esc(CONFIG.availability.text)}</div>`
+    : '';
 
   const socialBtns = [
     CONFIG.resumeUrl       && `<a href="${esc(CONFIG.resumeUrl)}"       target="_blank" rel="noopener" class="btn btn-primary">${ICONS.resume}   Resume</a>`,
@@ -128,29 +136,30 @@ function renderHero() {
   ].filter(Boolean).join('');
 
   $('hero').innerHTML = `
-  <div class="hero-avatar">${avatarInner}</div>
-  <div class="hero-text fade-up">
-  ${statusPill}
-  <h1>${esc(CONFIG.name)}</h1>
-  <div class="role">${esc(CONFIG.role)}</div>
-  <p class="tagline">${esc(CONFIG.tagline)}</p>
-  <div class="hero-meta">
-  ${CONFIG.location ? `<span>${ICONS.location} ${esc(CONFIG.location)}</span>` : ''}
-  ${CONFIG.email    ? `<span>${ICONS.mail} ${esc(CONFIG.email)}</span>`        : ''}
-  </div>
-  <div class="hero-actions">${socialBtns}</div>
-  </div>`;
+    <div class="hero-avatar">${avatarInner}</div>
+    <div class="hero-text fade-up">
+      ${statusPill}
+      <h1>${esc(CONFIG.name)}</h1>
+      <div class="role">${esc(CONFIG.role)}</div>
+      <p class="tagline">${esc(CONFIG.tagline)}</p>
+      <div class="hero-meta">
+        ${CONFIG.location ? `<span>${ICONS.location} ${esc(CONFIG.location)}</span>` : ''}
+        ${CONFIG.email    ? `<span>${ICONS.mail} ${esc(CONFIG.email)}</span>`        : ''}
+      </div>
+      <div class="hero-actions">${socialBtns}</div>
+    </div>`;
 }
 
 function renderHighlights() {
   const el = $('highlights');
   if (!el || !Array.isArray(CONFIG.highlights) || !CONFIG.highlights.length) return;
-  el.innerHTML = CONFIG.highlights.map(h => `
-  <div class="metric-card fade-up">
-  <div class="metric-value">${esc(h.value)}</div>
-  <div class="metric-label">${esc(h.label)}</div>
-  <div class="metric-sub">${esc(h.sub)}</div>
-  </div>`).join('');
+  const accents = ['blue', 'mauve', 'teal', 'peach'];
+  el.innerHTML = CONFIG.highlights.map((h, i) => `
+    <div class="metric-card fade-up" data-accent="${accents[i % accents.length]}" style="animation-delay: ${i * 55}ms">
+      <div class="metric-value">${esc(h.value)}</div>
+      <div class="metric-label">${esc(h.label)}</div>
+      <div class="metric-sub">${esc(h.sub)}</div>
+    </div>`).join('');
 }
 
 // ── About ────────────────────────────────────────────────────────
@@ -160,27 +169,29 @@ function renderAbout() {
 
 // ── Skills ───────────────────────────────────────────────────────
 function renderSkills() {
-  $('skills-grid').innerHTML = CONFIG.skills.map(g => `
-  <div class="card skill-card fade-up">
-  <h4>${esc(g.category)}</h4>
-  <div class="skill-tags">${tag(g.items)}</div>
-  </div>`).join('');
+  const accents = ['mauve', 'teal', 'peach', 'blue', 'yellow', 'pink'];
+  $('skills-grid').innerHTML = CONFIG.skills.map((g, i) => `
+    <div class="card skill-card fade-up" data-accent="${accents[i % accents.length]}" style="animation-delay: ${i * 40}ms">
+      <h4>${esc(g.category)}</h4>
+      <div class="skill-tags">${tag(g.items)}</div>
+    </div>`).join('');
 }
 
 // ── Experience ───────────────────────────────────────────────────
 function renderExperience() {
-  $('experience-list').innerHTML = CONFIG.experience.map(e => `
-  <div class="card exp-card timeline-item fade-up">
-  <div class="exp-header">
-  <div class="exp-company">${esc(e.company)}</div>
-  <span class="exp-period">${esc(e.period)}</span>
-  </div>
-  <div class="exp-role">${esc(e.role)}${e.location ? ` · ${esc(e.location)}` : ''}</div>
-  <p class="exp-desc">${esc(e.description)}</p>
-  ${Array.isArray(e.highlights) && e.highlights.length
-    ? `<ul class="exp-highlights">${e.highlights.map(pt => `<li>${esc(pt)}</li>`).join('')}</ul>`
-    : ''}
-    <div class="exp-tech">${tag(e.tech)}</div>
+  const accents = ['blue', 'teal', 'mauve'];
+  $('experience-list').innerHTML = CONFIG.experience.map((e, i) => `
+    <div class="card exp-card timeline-item fade-up" data-accent="${accents[i % accents.length]}">
+      <div class="exp-header">
+        <div class="exp-company">${esc(e.company)}</div>
+        <span class="exp-period">${esc(e.period)}</span>
+      </div>
+      <div class="exp-role">${esc(e.role)}${e.location ? ` · ${esc(e.location)}` : ''}</div>
+      <p class="exp-desc">${esc(e.description)}</p>
+      ${Array.isArray(e.highlights) && e.highlights.length
+        ? `<ul class="exp-highlights">${e.highlights.map(pt => `<li>${esc(pt)}</li>`).join('')}</ul>`
+        : ''}
+      <div class="exp-tech">${tag(e.tech)}</div>
     </div>`).join('');
 }
 
@@ -196,18 +207,20 @@ function renderProjectFilters() {
   const categories = getCategories();
   bar.innerHTML = categories.map(cat => {
     const count = cat === 'All'
-    ? CONFIG.projects.length
-    : CONFIG.projects.filter(p => p.category === cat).length;
+      ? CONFIG.projects.length
+      : CONFIG.projects.filter(p => p.category === cat).length;
     const isActive = cat === activeCategory;
+    const key = cat === 'All' ? 'all' : catKey(cat);
     return `
-    <button
-    type="button"
-    class="filter-btn${isActive ? ' active' : ''}"
-    data-category="${esc(cat)}"
-    aria-pressed="${isActive}"
-    >
-    ${esc(cat)} <span class="filter-count">${count}</span>
-    </button>`;
+      <button
+        type="button"
+        class="filter-btn${isActive ? ' active' : ''}"
+        data-category="${esc(cat)}"
+        data-cat="${key}"
+        aria-pressed="${isActive}"
+      >
+        ${esc(cat)} <span class="filter-count">${count}</span>
+      </button>`;
   }).join('');
 
   bar.querySelectorAll('.filter-btn').forEach(btn => {
@@ -225,31 +238,32 @@ function renderProjects() {
 
   const indexed = CONFIG.projects.map((p, idx) => ({ ...p, _idx: idx }));
   const filtered = activeCategory === 'All'
-  ? indexed
-  : indexed.filter(p => p.category === activeCategory);
+    ? indexed
+    : indexed.filter(p => p.category === activeCategory);
 
   grid.innerHTML = filtered.map((p, i) => {
     const summaryText = p.summary || p.description || '';
     const delay = Math.min(i * 45, 270);
+    const key = catKey(p.category);
     return `
-    <article class="card project-card${p.featured ? ' is-featured' : ''} fade-up" data-idx="${p._idx}" style="animation-delay: ${delay}ms">
-    <div class="project-top">
-    <span class="project-category">${esc(p.category || 'Project')}</span>
-    ${p.metric ? `<span class="project-metric">${esc(p.metric)}</span>` : ''}
-    </div>
-    <h3 class="project-name">${esc(p.name)}</h3>
-    <p class="project-desc">${esc(summaryText)}</p>
-    <div class="project-tech">${tag(p.tech, 4)}</div>
-    <div class="project-footer">
-    <button type="button" class="details-btn" data-open-idx="${p._idx}">
-    Details ${ICONS.arrow}
-    </button>
-    <div class="project-links">
-    ${p.github ? `<a href="${esc(p.github)}" target="_blank" rel="noopener" class="icon-link" aria-label="${esc(p.name)} source code">${ICONS.github} Code</a>` : ''}
-    ${p.live   ? `<a href="${esc(p.live)}"   target="_blank" rel="noopener" class="icon-link" aria-label="${esc(p.name)} live demo">${ICONS.link} Live</a>` : ''}
-    </div>
-    </div>
-    </article>`;
+      <article class="card project-card${p.featured ? ' is-featured' : ''} fade-up" data-idx="${p._idx}" data-cat="${key}" style="animation-delay: ${delay}ms">
+        <div class="project-top">
+          <span class="project-category">${esc(p.category || 'Project')}</span>
+          ${p.metric ? `<span class="project-metric">${esc(p.metric)}</span>` : ''}
+        </div>
+        <h3 class="project-name">${esc(p.name)}</h3>
+        <p class="project-desc">${esc(summaryText)}</p>
+        <div class="project-tech">${tag(p.tech, 4)}</div>
+        <div class="project-footer">
+          <button type="button" class="details-btn" data-open-idx="${p._idx}">
+            Details ${ICONS.arrow}
+          </button>
+          <div class="project-links">
+            ${p.github ? `<a href="${esc(p.github)}" target="_blank" rel="noopener" class="icon-link" aria-label="${esc(p.name)} source code">${ICONS.github} Code</a>` : ''}
+            ${p.live   ? `<a href="${esc(p.live)}"   target="_blank" rel="noopener" class="icon-link" aria-label="${esc(p.name)} live demo">${ICONS.link} Live</a>` : ''}
+          </div>
+        </div>
+      </article>`;
   }).join('');
 
   // Clicking anywhere on a tile (except external links) opens the detail drawer
@@ -263,71 +277,73 @@ function renderProjects() {
 }
 
 function openProjectModal(idx, triggerEl = null) {
-  const p = CONFIG.projects[idx];
+  const p     = CONFIG.projects[idx];
   const modal = $('project-modal');
+  const panel = $('modal-panel');
   const body  = $('modal-body');
-  if (!p || !modal || !body) return;
+  if (!p || !modal || !panel || !body) return;
 
   lastFocusedEl = triggerEl || document.activeElement;
+  panel.setAttribute('data-cat', catKey(p.category));
 
   const archHtml = Array.isArray(p.architecture) && p.architecture.length
-  ? `
-  <div class="modal-section">
-  <div class="modal-label">Architecture / Pipeline</div>
-  <div class="arch-flow">
-  ${p.architecture.map((step, i) => `
-    <span class="arch-step">${esc(step)}</span>
-    ${i < p.architecture.length - 1 ? `<span class="arch-arrow" aria-hidden="true">→</span>` : ''}
-    `).join('')}
-    </div>
-    </div>`
-    : '';
-
-    const highlightsHtml = Array.isArray(p.highlights) && p.highlights.length
     ? `
-    <div class="modal-section">
-    <div class="modal-label">Key Engineering Decisions &amp; Results</div>
-    <ul class="modal-list">
-    ${p.highlights.map(item => `<li>${esc(item)}</li>`).join('')}
-    </ul>
-    </div>`
+      <div class="modal-section">
+        <div class="modal-label">Architecture / Pipeline</div>
+        <div class="arch-flow">
+          ${p.architecture.map((step, i) => `
+            <span class="arch-step">${esc(step)}</span>
+            ${i < p.architecture.length - 1 ? `<span class="arch-arrow" aria-hidden="true">→</span>` : ''}
+          `).join('')}
+        </div>
+      </div>`
     : '';
 
-    const linksHtml = [
-      p.github && `<a href="${esc(p.github)}" target="_blank" rel="noopener" class="btn btn-primary">${ICONS.github} View Code</a>`,
-      p.live   && `<a href="${esc(p.live)}"   target="_blank" rel="noopener" class="btn btn-ghost">${ICONS.link} Live Demo</a>`,
-    ].filter(Boolean).join('');
+  const highlightsHtml = Array.isArray(p.highlights) && p.highlights.length
+    ? `
+      <div class="modal-section">
+        <div class="modal-label">Key Engineering Decisions &amp; Results</div>
+        <ul class="modal-list">
+          ${p.highlights.map(item => `<li>${esc(item)}</li>`).join('')}
+        </ul>
+      </div>`
+    : '';
 
-    body.innerHTML = `
+  const linksHtml = [
+    p.github && `<a href="${esc(p.github)}" target="_blank" rel="noopener" class="btn btn-primary">${ICONS.github} View Code</a>`,
+    p.live   && `<a href="${esc(p.live)}"   target="_blank" rel="noopener" class="btn btn-ghost">${ICONS.link} Live Demo</a>`,
+  ].filter(Boolean).join('');
+
+  body.innerHTML = `
     <div class="modal-meta">
-    <span class="project-category">${esc(p.category || 'Project')}</span>
-    ${p.metric ? `<span class="project-metric">${esc(p.metric)}</span>` : ''}
-    ${p.featured ? `<span class="featured-badge">Featured</span>` : ''}
+      <span class="project-category">${esc(p.category || 'Project')}</span>
+      ${p.metric ? `<span class="project-metric">${esc(p.metric)}</span>` : ''}
+      ${p.featured ? `<span class="featured-badge">Featured</span>` : ''}
     </div>
     <h2 id="modal-title" class="modal-title">${esc(p.name)}</h2>
     <p class="modal-summary">${esc(p.summary || p.description || '')}</p>
 
     ${p.problem ? `
       <div class="modal-section">
-      <div class="modal-label">Problem &amp; Constraints</div>
-      <p class="modal-text">${esc(p.problem)}</p>
+        <div class="modal-label">Problem &amp; Constraints</div>
+        <p class="modal-text">${esc(p.problem)}</p>
       </div>` : ''}
 
-      ${archHtml}
-      ${highlightsHtml}
+    ${archHtml}
+    ${highlightsHtml}
 
-      <div class="modal-section">
+    <div class="modal-section">
       <div class="modal-label">Tech Stack</div>
       <div class="project-tech">${tag(p.tech)}</div>
-      </div>
+    </div>
 
-      ${linksHtml
-        ? `<div class="modal-actions">${linksHtml}</div>`
-        : `<div class="modal-note">Repository link available on request or being cleaned up for public release.</div>`}`;
+    ${linksHtml
+      ? `<div class="modal-actions">${linksHtml}</div>`
+      : `<div class="modal-note">Repository link available on request or being cleaned up for public release.</div>`}`;
 
-        modal.hidden = false;
-        document.body.style.overflow = 'hidden';
-        $('modal-close').focus();
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  $('modal-close').focus();
 }
 
 function closeProjectModal() {
@@ -355,14 +371,15 @@ function bindModalEvents() {
 function renderBuilds() {
   const grid = $('builds-grid');
   if (!grid || !Array.isArray(CONFIG.builds)) return;
-  grid.innerHTML = CONFIG.builds.map(b => `
-  <div class="card build-card fade-up">
-  <div class="project-category">${esc(b.badge)}</div>
-  <h3 class="project-name">${esc(b.name)}</h3>
-  <p class="project-desc">${esc(b.description)}</p>
-  <div class="project-tech">${tag(b.tech)}</div>
-  ${b.link ? `<a href="${esc(b.link)}" target="_blank" rel="noopener" class="details-btn build-link">${esc(b.linkLabel || 'Learn more')} ${ICONS.arrow}</a>` : ''}
-  </div>`).join('');
+  const accents = ['pink', 'peach'];
+  grid.innerHTML = CONFIG.builds.map((b, i) => `
+    <div class="card build-card fade-up" data-accent="${accents[i % accents.length]}">
+      <div class="project-category">${esc(b.badge)}</div>
+      <h3 class="project-name">${esc(b.name)}</h3>
+      <p class="project-desc">${esc(b.description)}</p>
+      <div class="project-tech">${tag(b.tech)}</div>
+      ${b.link ? `<a href="${esc(b.link)}" target="_blank" rel="noopener" class="details-btn build-link">${esc(b.linkLabel || 'Learn more')} ${ICONS.arrow}</a>` : ''}
+    </div>`).join('');
 }
 
 // ── Certifications & Memberships ─────────────────────────────────
@@ -370,25 +387,26 @@ function renderCertifications() {
   const grid = $('cert-grid');
   if (!grid || !Array.isArray(CONFIG.certifications)) return;
   grid.innerHTML = CONFIG.certifications.map(c => `
-  <div class="card cert-card fade-up">
-  <div class="cert-main">
-  <div class="cert-name">${esc(c.name)}</div>
-  <div class="cert-issuer">${esc(c.issuer)}</div>
-  </div>
-  <span class="exp-period">${esc(c.year)}</span>
-  </div>`).join('');
+    <div class="card cert-card fade-up" data-accent="yellow">
+      <div class="cert-main">
+        <div class="cert-name">${esc(c.name)}</div>
+        <div class="cert-issuer">${esc(c.issuer)}</div>
+      </div>
+      <span class="exp-period">${esc(c.year)}</span>
+    </div>`).join('');
 }
 
 // ── Education ────────────────────────────────────────────────────
 function renderEducation() {
-  $('education-list').innerHTML = CONFIG.education.map(e => `
-  <div class="card edu-card fade-up">
-  <div class="exp-header">
-  <div class="exp-company">${esc(e.institution)}</div>
-  <span class="exp-period">${esc(e.period)}</span>
-  </div>
-  <div class="exp-role">${esc(e.degree)}</div>
-  </div>`).join('');
+  const accents = ['teal', 'blue', 'mauve'];
+  $('education-list').innerHTML = CONFIG.education.map((e, i) => `
+    <div class="card edu-card fade-up" data-accent="${accents[i % accents.length]}">
+      <div class="exp-header">
+        <div class="exp-company">${esc(e.institution)}</div>
+        <span class="exp-period">${esc(e.period)}</span>
+      </div>
+      <div class="exp-role">${esc(e.degree)}</div>
+    </div>`).join('');
 }
 
 // ── Contact ──────────────────────────────────────────────────────
@@ -402,8 +420,8 @@ function renderContact() {
   ].filter(Boolean).join('');
 
   $('contact-content').innerHTML = `
-  <p>Available immediately for full-time fresher roles across Applied ML, AI Engineering, Data Science, and Python Backend Engineering — remote or Kolkata/India-based. Happy to talk systems, roles, or collaborations.</p>
-  <div class="contact-links">${links}</div>`;
+    <p>Available immediately for full-time fresher roles across Applied ML, AI Engineering, Data Science, and Python Backend Engineering — remote or Kolkata/India-based. Happy to talk systems, roles, or collaborations.</p>
+    <div class="contact-links">${links}</div>`;
 
   const copyBtn = $('copy-email-btn');
   if (copyBtn && CONFIG.email) {
