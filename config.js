@@ -13,7 +13,7 @@ const CONFIG = {
   avatar:     "assests/CV_photo.jpg",
   email:      "sourasishghosh02@gmail.com",
   location:   "Kolkata, India",
-  resumeUrl:  "assests/Sourasish_Ghosh_resume_02.pdf",
+  resumeUrl:  "assests/Sourasish_Ghosh_cv.pdf",
 
   /* ── Availability Badge ───────────────────────────────── */
   availability: {
@@ -23,7 +23,7 @@ const CONFIG = {
 
   /* ── Social Links ─────────────────────────────────────── */
   social: {
-    github:   "https://github.com/SourasishGhosh",
+    github:   "https://github.com/23f3004075",
     linkedin: "https://www.linkedin.com/in/sourasish-ghosh-b8ba36281",
     twitter:  "",
     website:  "",
