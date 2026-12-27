@@ -48,6 +48,46 @@ function initials(name) {
   return name.split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase();
 }
 
+// ── Theme Switcher ───────────────────────────────────────────────
+function initTheme() {
+  const select = $('theme-select');
+  const saved  = localStorage.getItem('portfolio-theme') || 'mocha';
+
+  const applyTheme = (theme) => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('portfolio-theme', theme);
+    if (select) select.value = theme;
+  };
+
+    applyTheme(saved);
+    if (select) {
+      select.addEventListener('change', (e) => applyTheme(e.target.value));
+    }
+}
+
+// ── Scroll Reveal Animations ─────────────────────────────────────
+function initScrollReveal() {
+  const sections = document.querySelectorAll('main > section:not(#hero)');
+  if (!('IntersectionObserver' in window)) {
+    sections.forEach(s => s.classList.add('in-view'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+  sections.forEach(section => {
+    section.classList.add('reveal');
+    observer.observe(section);
+  });
+}
+
 // ── Navigation ───────────────────────────────────────────────────
 function renderNav() {
   $('nav-logo').innerHTML = `<a href="#hero" class="nav-logo">${esc(CONFIG.name.split(' ')[0])}<span>.</span></a>`;
@@ -188,10 +228,11 @@ function renderProjects() {
   ? indexed
   : indexed.filter(p => p.category === activeCategory);
 
-  grid.innerHTML = filtered.map(p => {
+  grid.innerHTML = filtered.map((p, i) => {
     const summaryText = p.summary || p.description || '';
+    const delay = Math.min(i * 45, 270);
     return `
-    <article class="card project-card${p.featured ? ' is-featured' : ''} fade-up" data-idx="${p._idx}">
+    <article class="card project-card${p.featured ? ' is-featured' : ''} fade-up" data-idx="${p._idx}" style="animation-delay: ${delay}ms">
     <div class="project-top">
     <span class="project-category">${esc(p.category || 'Project')}</span>
     ${p.metric ? `<span class="project-metric">${esc(p.metric)}</span>` : ''}
@@ -376,7 +417,6 @@ function renderContact() {
           copyBtn.classList.remove('copied');
         }, 2000);
       } catch {
-        // Fallback if clipboard API is unavailable
         const input = document.createElement('input');
         input.value = CONFIG.email;
         document.body.appendChild(input);
@@ -398,6 +438,7 @@ function renderFooter() {
 
 // ── Init ─────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
   renderNav();
   renderHero();
   renderHighlights();
@@ -412,6 +453,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderEducation();
   renderContact();
   renderFooter();
+  initScrollReveal();
 
   document.title = `${CONFIG.name} — ${CONFIG.role}`;
   const metaDesc = document.querySelector('meta[name="description"]');

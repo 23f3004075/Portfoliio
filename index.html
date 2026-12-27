@@ -19,26 +19,35 @@
   <!-- ── Navigation ──────────────────────────────────────────── -->
   <nav>
     <span id="nav-logo"></span>
-    <button
-      id="nav-toggle"
-      class="nav-toggle"
-      type="button"
-      aria-label="Toggle navigation menu"
-      aria-expanded="false"
-      aria-controls="nav-links"
-    >
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-    <ul class="nav-links" id="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#builds">Builds</a></li>
-      <li><a href="#contact" class="nav-cta">Contact</a></li>
-    </ul>
+    <div class="nav-right">
+      <select id="theme-select" class="theme-select" aria-label="Select color theme">
+        <option value="mocha">Mocha</option>
+        <option value="macchiato">Macchiato</option>
+        <option value="frappe">Frappé</option>
+        <option value="latte">Latte</option>
+        <option value="studio">Studio Dark</option>
+      </select>
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#builds">Builds</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </div>
   </nav>
 
   <!-- ── Main Content ────────────────────────────────────────── -->
