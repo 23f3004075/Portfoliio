@@ -59,7 +59,7 @@ function catKey(category = '') {
 // ── Theme Switcher ───────────────────────────────────────────────
 function initTheme() {
   const select = $('theme-select');
-  const saved  = localStorage.getItem('portfolio-theme') || 'mocha';
+  const saved  = localStorage.getItem('portfolio-theme') || 'studio';
 
   const applyTheme = (theme) => {
     document.documentElement.setAttribute('data-theme', theme);
